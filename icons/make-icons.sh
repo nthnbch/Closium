@@ -1,6 +1,6 @@
 #!/bin/sh
 # Regenerates icons/icon-{16,32,48,96,128}.png and icon.svg with the Dominium design system
-# (white UnifrakturCook "C" on black, rounded square). Needs dominium_design-system next to this repo.
+# (white DominiumFraktur "C" on black, rounded square). Needs dominium_design-system next to this repo.
 set -eu
 DS="${DS:-$(dirname "$0")/../../dominium_design-system}"
 OUT="$(mktemp -d)"

@@ -2,7 +2,7 @@
    Source: dominium_design-system v2 (tokens/dominium.tokens.json). WCAG 2.2 AA contrast. Pure black & white, Fibonacci spacing, golden-ratio type.
    Light by default, dark follows the system (prefers-color-scheme). */
 @font-face { font-family: 'Inter'; src: url('fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }
-@font-face { font-family: 'UnifrakturCook'; src: url('fonts/unifrakturcook-bold-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
+@font-face { font-family: 'DominiumFraktur'; src: url('fonts/dominiumfraktur-bold-latin.woff2') format('woff2'); font-weight: 700; font-display: swap; }
 
 :root {
   --d-neutral-50: #fafafa; --d-neutral-100: #f4f4f4; --d-neutral-200: #e5e5e5; --d-neutral-300: #d4d4d4;
@@ -21,7 +21,7 @@
   --d-space-1: 3px; --d-space-2: 5px; --d-space-3: 8px; --d-space-4: 13px; --d-space-5: 21px; --d-space-6: 34px; --d-space-8: 55px;
   --d-radius-sm: 5px; --d-radius-lg: 13px; --d-radius-2xl: 21px; --d-radius-full: 9999px;
 
-  --d-font-display: 'UnifrakturCook', 'UnifrakturMaguntia', serif;
+  --d-font-display: 'DominiumFraktur', 'UnifrakturCook', 'UnifrakturMaguntia', serif;
   --d-font-sans: 'Inter', system-ui, -apple-system, sans-serif;
   --d-font-mono: 'JetBrains Mono', 'Fira Code', ui-monospace, monospace;
   --d-text-hero: 2.058rem;      /* phi^(6/4) */

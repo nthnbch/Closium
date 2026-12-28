@@ -74,7 +74,7 @@ Open the popup from the toolbar icon:
 - Persistent background script; permissions: `tabs`, `storage`, `alarms`.
 - No network requests, no telemetry, no access to page content.
 
-- **5.5**: New look based on the Dominium design system (black and white, golden-ratio spacing and type, UnifrakturCook title, Inter text, automatic dark mode). Fonts bundled locally (SIL OFL).
+- **5.5**: New look based on the Dominium design system (black and white, golden-ratio spacing and type, DominiumFraktur title, Inter text, automatic dark mode). Fonts bundled locally (SIL OFL).
 ## Version history
 
 - **5.3**: Clock pause while browser is closed or asleep, delay counted from when a tab is left, folder tabs slept rather than closed, 5-closes-per-cycle cap, restorable archive, lighter event handling.
@@ -92,4 +92,4 @@ MIT
 npx web-ext@latest lint --source-dir .
 ```
 
-Icons come from the [Dominium design system](https://github.com/nthnbch/dominium_design-system) (`icons/make-icons.sh`: white UnifrakturCook C on black).
+Icons come from the [Dominium design system](https://github.com/nthnbch/dominium_design-system) (`icons/make-icons.sh`: white DominiumFraktur C on black).
