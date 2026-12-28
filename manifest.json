@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
   "name": "Closium",
-  "version": "5.7.0",
+  "version": "5.7.1",
   "description": "Auto-close tabs like Arc Browser — close normal tabs, sleep pinned/essential tabs",
   "author": "nthnbch",
   
