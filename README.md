@@ -1,4 +1,4 @@
-# FFTabClose
+# Closium
 
 Automatically close inactive tabs in Firefox and Zen Browser, modelled on the behaviour of Arc Browser. Regular tabs are closed after a configurable delay. Pinned tabs, Zen essentials and tabs inside folders are put to sleep instead, so they stay in the sidebar but free their memory.
 
@@ -89,7 +89,7 @@ MIT
 ## Build for addons.mozilla.org
 
 ```sh
-./build-xpi.sh          # dist/FFTabClose-<version>.xpi, only the files the extension needs
+./build-xpi.sh          # dist/Closium-<version>.xpi, only the files the extension needs
 npx web-ext@latest lint --source-dir .
 ```
 

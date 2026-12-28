@@ -1,7 +1,7 @@
 {
   "manifest_version": 2,
-  "name": "FFTabClose",
-  "version": "5.6.1",
+  "name": "Closium",
+  "version": "5.7.0",
   "description": "Auto-close tabs like Arc Browser — close normal tabs, sleep pinned/essential tabs",
   "author": "nthnbch",
   
@@ -30,7 +30,7 @@
       "32": "icons/icon-32.png",
       "48": "icons/icon-48.png"
     },
-    "default_title": "FFTabClose",
+    "default_title": "Closium",
     "default_popup": "popup/popup.html"
   },
   

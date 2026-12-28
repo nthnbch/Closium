@@ -1,9 +1,9 @@
-# 📁 **FFTabClose V4.0 - Structure Finale**
+# 📁 **Closium V4.0 - Structure Finale**
 
 ## 🗂️ **Structure des Fichiers (Nettoyée)**
 
 ```
-FFTabClose/
+Closium/
 ├── manifest.json           # ✅ Manifest Firefox/Zen V4.0 final
 ├── README.md               # ✅ Documentation principale
 ├── TESTING.md              # ✅ Guide de test simple
@@ -92,4 +92,4 @@ La structure est maintenant **clean et optimisée** :
 3. ✨ Extension V4.0 fonctionnelle !
 
 ---
-**Structure finale validée - FFTabClose V4.0 prêt ! 🎉**
+**Structure finale validée - Closium V4.0 prêt ! 🎉**

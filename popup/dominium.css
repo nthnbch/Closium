@@ -1,4 +1,4 @@
-/* Dominium design tokens (subset used by FFTabClose).
+/* Dominium design tokens (subset used by Closium).
    Source: dominium_design-system v2 (tokens/dominium.tokens.json). WCAG 2.2 AA contrast. Pure black & white, Fibonacci spacing, golden-ratio type.
    Light by default, dark follows the system (prefers-color-scheme). */
 @font-face { font-family: 'Inter'; src: url('fonts/inter-latin.woff2') format('woff2'); font-weight: 100 900; font-display: swap; }

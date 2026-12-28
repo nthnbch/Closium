@@ -1,4 +1,4 @@
-# FFTabClose V4.0 - Quick Test Guide
+# Closium V4.0 - Quick Test Guide
 
 ## 🧪 **Quick Testing Steps**
 
@@ -7,12 +7,12 @@
 # Open Firefox or Zen Browser
 # Go to about:debugging
 # Load extension from manifest.json
-# ✅ Should see "FFTabClose" in extensions list
+# ✅ Should see "Closium" in extensions list
 ```
 
 ### **2. Basic Functionality Test**
 1. Open 3-4 tabs
-2. Click FFTabClose icon → should show popup with statistics
+2. Click Closium icon → should show popup with statistics
 3. Set "Close after" to 1 minute for quick testing
 4. Wait 1-2 minutes
 5. ✅ Tabs should start closing automatically
@@ -39,9 +39,9 @@
 ## 🔧 **Debugging**
 
 ### **Console Logs to Look For:**
-- `FFTabClose: Starting initialization...`
-- `FFTabClose: Zen Browser detected` (Zen only)
-- `FFTabClose: Found X tabs to close and Y tabs to discard`
+- `Closium: Starting initialization...`
+- `Closium: Zen Browser detected` (Zen only)
+- `Closium: Found X tabs to close and Y tabs to discard`
 
 ### **Common Issues:**
 - **No logs**: Extension not loaded properly

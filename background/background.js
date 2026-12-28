@@ -1,5 +1,5 @@
 /**
- * FFTabClose - Background Script V5.3
+ * Closium - Background Script V5.3
  * 
  * Extension Firefox/Zen pour fermer automatiquement les onglets.
  * Comportement identique à Arc Browser.
@@ -52,11 +52,11 @@ class TabDataManager {
 
   async init() {
     if (this.initialized) return;
-    console.log('[FFTabClose] Initializing TabDataManager...');
+    console.log('[Closium] Initializing TabDataManager...');
     if (this.tabData.size === 0) await this.loadFromStorage(); // may be preloaded (clock pause)
     await this.syncWithBrowserTabs();
     this.initialized = true;
-    console.log(`[FFTabClose] TabDataManager ready — tracking ${this.tabData.size} tabs`);
+    console.log(`[Closium] TabDataManager ready — tracking ${this.tabData.size} tabs`);
   }
 
   createTabInfo(tab) {
@@ -206,15 +206,15 @@ class TabDataManager {
       }
 
       if (restoredCount > 0) {
-        console.log(`[FFTabClose] Restored timestamps for ${restoredCount} tabs`);
+        console.log(`[Closium] Restored timestamps for ${restoredCount} tabs`);
       }
       if (staleIds.length > 0) {
-        console.log(`[FFTabClose] Cleaned ${staleIds.length} dead tabs`);
+        console.log(`[Closium] Cleaned ${staleIds.length} dead tabs`);
       }
 
       await this.saveToStorage();
     } catch (error) {
-      console.error('[FFTabClose] Error syncing tabs:', error);
+      console.error('[Closium] Error syncing tabs:', error);
     }
   }
 
@@ -231,7 +231,7 @@ class TabDataManager {
       }
       await browser.storage.local.set({ tabData: data, lastSaved: Date.now() });
     } catch (error) {
-      console.error('[FFTabClose] Error saving to storage:', error);
+      console.error('[Closium] Error saving to storage:', error);
     }
   }
 
@@ -244,20 +244,20 @@ class TabDataManager {
         for (const [tabId, info] of Object.entries(result.tabData)) {
           this.tabData.set(parseInt(tabId), info);
         }
-        console.log(`[FFTabClose] Loaded ${this.tabData.size} tabs from storage`);
+        console.log(`[Closium] Loaded ${this.tabData.size} tabs from storage`);
       }
     } catch (error) {
-      console.error('[FFTabClose] Error loading from storage:', error);
+      console.error('[Closium] Error loading from storage:', error);
     }
   }
 }
 
 // ─── Main Extension Manager ─────────────────────────────────────────────────
-class FFTabCloseManager {
+class ClosiumManager {
   constructor() {
     this.tabs = new TabDataManager();
     this.config = { ...DEFAULT_CONFIG };
-    this.alarmName = 'ffTabCloseCheck';
+    this.alarmName = 'closiumCheck';
     this.isProcessing = false;
     this.isZenBrowser = false;
     this.startedAt = Date.now();
@@ -269,8 +269,8 @@ class FFTabCloseManager {
   }
 
   async init() {
-    console.log('[FFTabClose] ═══════════════════════════════════════');
-    console.log('[FFTabClose] Starting FFTabClose V5.3...');
+    console.log('[Closium] ═══════════════════════════════════════');
+    console.log('[Closium] Starting Closium V5.3...');
 
     await this.detectZenBrowser();
     await this.loadConfig();
@@ -286,9 +286,9 @@ class FFTabCloseManager {
       setTimeout(() => this.processOldTabs(), STARTUP_GRACE_MS + 1000);
     }
 
-    console.log(`[FFTabClose] Ready! ${this.isZenBrowser ? '(Zen Browser)' : '(Firefox)'}`);
-    console.log(`[FFTabClose] Tracking ${this.tabs.tabData.size} tabs, timer=${this.config.closeAfterMinutes}min`);
-    console.log('[FFTabClose] ═══════════════════════════════════════');
+    console.log(`[Closium] Ready! ${this.isZenBrowser ? '(Zen Browser)' : '(Firefox)'}`);
+    console.log(`[Closium] Tracking ${this.tabs.tabData.size} tabs, timer=${this.config.closeAfterMinutes}min`);
+    console.log('[Closium] ═══════════════════════════════════════');
   }
 
   // ─── Clock pause (browser closed / machine asleep) ────────────────────
@@ -311,7 +311,7 @@ class FFTabCloseManager {
     if (gap > GAP_THRESHOLD_MS && gap > expected * 2) {
       const pause = gap - expected;
       this.tabs.shiftTimestamps(pause);
-      console.log(`[FFTabClose] ⏸️ Clock paused for ${Math.round(pause / 60000)} min (browser closed / asleep)`);
+      console.log(`[Closium] ⏸️ Clock paused for ${Math.round(pause / 60000)} min (browser closed / asleep)`);
     }
     this.lastBeat = now;
     try { await browser.storage.local.set({ heartbeat: now }); } catch (e) { /* ignore */ }
@@ -330,7 +330,7 @@ class FFTabCloseManager {
       }
     }
     if (this.isZenBrowser) {
-      console.log('[FFTabClose] 🟣 Zen Browser detected');
+      console.log('[Closium] 🟣 Zen Browser detected');
     }
   }
 
@@ -341,7 +341,7 @@ class FFTabCloseManager {
         this.config = { ...DEFAULT_CONFIG, ...result.config };
       }
     } catch (error) {
-      console.error('[FFTabClose] Error loading config:', error);
+      console.error('[Closium] Error loading config:', error);
     }
   }
 
@@ -349,7 +349,7 @@ class FFTabCloseManager {
   setupListeners() {
     // Tab created — captures tabs from ALL workspaces as they're created
     browser.tabs.onCreated.addListener((tab) => {
-      console.log(`[FFTabClose] Tab created: ${tab.id} "${tab.title || '(loading)'}" pinned=${tab.pinned}`);
+      console.log(`[Closium] Tab created: ${tab.id} "${tab.title || '(loading)'}" pinned=${tab.pinned}`);
       this.tabs.updateTab(tab);
     });
 
@@ -396,7 +396,7 @@ class FFTabCloseManager {
     // Config changes
     browser.storage.onChanged.addListener(async (changes, area) => {
       if (area === 'sync' && changes.config) {
-        console.log('[FFTabClose] Config changed, reloading...');
+        console.log('[Closium] Config changed, reloading...');
         await this.loadConfig();
         if (this.config.enabled) {
           await this.startAlarm();
@@ -456,12 +456,12 @@ class FFTabCloseManager {
       delayInMinutes: this.config.checkIntervalMinutes,
       periodInMinutes: this.config.checkIntervalMinutes
     });
-    console.log(`[FFTabClose] ⏰ Alarm set — every ${this.config.checkIntervalMinutes} min`);
+    console.log(`[Closium] ⏰ Alarm set — every ${this.config.checkIntervalMinutes} min`);
   }
 
   async stopAlarm() {
     await browser.alarms.clear(this.alarmName);
-    console.log('[FFTabClose] ⏰ Alarm stopped');
+    console.log('[Closium] ⏰ Alarm stopped');
   }
 
   // ─── CORE: Process old tabs ─────────────────────────────────────────────
@@ -525,11 +525,11 @@ class FFTabCloseManager {
       idsToClose = idsToClose.sort((a, b) => a.lastActiveAt - b.lastActiveAt);
 
       if (idsToClose.length > MAX_CLOSE_PER_CYCLE) {
-        console.warn(`[FFTabClose] ⚠️ ${idsToClose.length} tabs eligible — closing only ${MAX_CLOSE_PER_CYCLE} this cycle`);
+        console.warn(`[Closium] ⚠️ ${idsToClose.length} tabs eligible — closing only ${MAX_CLOSE_PER_CYCLE} this cycle`);
         idsToClose = idsToClose.slice(0, MAX_CLOSE_PER_CYCLE);
       }
 
-      console.log(`[FFTabClose] Cycle: ${idsToClose.length} close, ${tabsToDiscard.length} discard`);
+      console.log(`[Closium] Cycle: ${idsToClose.length} close, ${tabsToDiscard.length} discard`);
 
       // ─── Close normal tabs ─────────────────────────────────────────────
       if (this.config.reviewBeforeClose) {
@@ -544,13 +544,13 @@ class FFTabCloseManager {
           await browser.tabs.discard(tabInfo.id);
           tabInfo.discarded = true;
         } catch (error) {
-          console.warn(`[FFTabClose] Could not discard tab ${tabInfo.id}:`, error.message);
+          console.warn(`[Closium] Could not discard tab ${tabInfo.id}:`, error.message);
         }
       }
 
       await this.tabs.saveToStorage();
     } catch (error) {
-      console.error('[FFTabClose] Error in processOldTabs:', error);
+      console.error('[Closium] Error in processOldTabs:', error);
     } finally {
       this.isProcessing = false;
     }
@@ -568,7 +568,7 @@ class FFTabCloseManager {
         await browser.tabs.remove(tab.id);
         this.tabs.removeTab(tab.id);
       } catch (e) {
-        console.warn(`[FFTabClose] Could not close tab ${tab.id}:`, e.message);
+        console.warn(`[Closium] Could not close tab ${tab.id}:`, e.message);
         this.tabs.removeTab(tab.id); // already gone
       }
     }
@@ -598,13 +598,13 @@ class FFTabCloseManager {
       });
       this.reviewWindowId = win.id;
       browser.windows.onRemoved.addListener(function onGone(id) {
-        if (id === ffTabClose.reviewWindowId) {
-          ffTabClose.reviewWindowId = null;
+        if (id === closium.reviewWindowId) {
+          closium.reviewWindowId = null;
           browser.windows.onRemoved.removeListener(onGone);
         }
       });
     } catch (e) {
-      console.warn('[FFTabClose] Review window failed, closing directly:', e.message);
+      console.warn('[Closium] Review window failed, closing directly:', e.message);
       await this.finalizeReview();
     }
   }
@@ -682,7 +682,7 @@ class FFTabCloseManager {
       });
       await browser.storage.local.set({ archive: archive.slice(0, ARCHIVE_LIMIT) });
     } catch (e) {
-      console.warn('[FFTabClose] Archive failed:', e.message);
+      console.warn('[Closium] Archive failed:', e.message);
     }
   }
 
@@ -817,11 +817,11 @@ class FFTabCloseManager {
 }
 
 // ─── Bootstrap ──────────────────────────────────────────────────────────────
-const ffTabClose = new FFTabCloseManager();
-ffTabClose.init().catch(error => {
-  console.error('[FFTabClose] FATAL:', error);
+const closium = new ClosiumManager();
+closium.init().catch(error => {
+  console.error('[Closium] FATAL:', error);
 });
 
 if (typeof globalThis !== 'undefined') {
-  globalThis.ffTabClose = ffTabClose;
+  globalThis.closium = closium;
 }

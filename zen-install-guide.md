@@ -1,4 +1,4 @@
-# FFTabClose V4.0 - Zen Browser Installation Guide
+# Closium V4.0 - Zen Browser Installation Guide
 
 ## 🚀 **Quick Install for Zen Browser Users**
 
@@ -6,9 +6,9 @@
 
 1. **Download Extension Files**
    ```bash
-   # Clone or download the FFTabClose repository
-   git clone https://github.com/your-repo/FFTabClose.git
-   cd FFTabClose
+   # Clone or download the Closium repository
+   git clone https://github.com/your-repo/Closium.git
+   cd Closium
    ```
 
 2. **Load as Developer Extension**
@@ -16,10 +16,10 @@
    - Navigate to `about:debugging`
    - Click "This Zen"
    - Click "Load Temporary Add-on..."
-   - Select `manifest-new.json` from the FFTabClose folder
+   - Select `manifest-new.json` from the Closium folder
 
 3. **Configure for Zen Workspaces**
-   - Click the FFTabClose icon in toolbar
+   - Click the Closium icon in toolbar
    - Recommended settings:
      - **Close after**: 30 minutes
      - **Sleep pinned tabs**: ✅ Enabled (protects essential tabs)
@@ -56,7 +56,7 @@
 
 3. **Check Zen Detection:**
    - Open browser console (F12)
-   - Look for: `FFTabClose: Zen Browser detected - Enhanced workspace compatibility enabled`
+   - Look for: `Closium: Zen Browser detected - Enhanced workspace compatibility enabled`
 
 ### **Troubleshooting**
 
@@ -81,7 +81,7 @@
 
 ### **Migration from V3.x**
 
-If upgrading from older FFTabClose versions:
+If upgrading from older Closium versions:
 
 1. **Disable old version** in `about:addons`
 2. **Install V4.0** using steps above

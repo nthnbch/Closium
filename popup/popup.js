@@ -1,5 +1,5 @@
 /**
- * FFTabClose - Popup Script V5.3
+ * Closium - Popup Script V5.3
  * 
  * Auto-save on every change, auto-refresh stats every 5s
  */
@@ -35,7 +35,7 @@ document.addEventListener('DOMContentLoaded', async () => {
     statsInterval = setInterval(() => updateStats(el), 5000);
     
   } catch (error) {
-    console.error('[FFTabClose Popup] Init error:', error);
+    console.error('[Closium Popup] Init error:', error);
     showStatus(el, 'Erreur d\'initialisation: ' + error.message, 'error');
   }
 });
@@ -74,9 +74,9 @@ async function loadConfig() {
     if (result.config) {
       currentConfig = { ...DEFAULT_CONFIG, ...result.config };
     }
-    console.log('[FFTabClose Popup] Config loaded:', currentConfig);
+    console.log('[Closium Popup] Config loaded:', currentConfig);
   } catch (error) {
-    console.error('[FFTabClose Popup] Config load error:', error);
+    console.error('[Closium Popup] Config load error:', error);
   }
 }
 
@@ -105,11 +105,11 @@ async function saveConfig(el) {
       : [];
     
     await browser.storage.sync.set({ config: currentConfig });
-    console.log('[FFTabClose Popup] Config saved:', currentConfig);
+    console.log('[Closium Popup] Config saved:', currentConfig);
     return true;
     
   } catch (error) {
-    console.error('[FFTabClose Popup] Save error:', error);
+    console.error('[Closium Popup] Save error:', error);
     return false;
   }
 }

@@ -1,7 +1,7 @@
-// FFTabClose - Debug Helper
+// Closium - Debug Helper
 // À coller dans la console Firefox pour diagnostiquer
 
-console.log('🔍 FFTabClose Debug Helper');
+console.log('🔍 Closium Debug Helper');
 
 // 1. Vérifier la configuration
 browser.storage.sync.get('config').then(config => {
