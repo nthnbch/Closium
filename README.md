@@ -37,7 +37,7 @@ The extension is designed so that a mistake cannot wipe out your session:
 
 ## Installation
 
-From Firefox Add-ons: install the extension from addons.mozilla.org and click its toolbar icon to configure it.
+From Firefox Add-ons: install [Closium](https://addons.mozilla.org/fr/firefox/addon/closium/) and click its toolbar icon to configure it.
 
 From source:
 
