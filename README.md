@@ -74,6 +74,7 @@ Open the popup from the toolbar icon:
 - Persistent background script; permissions: `tabs`, `storage`, `alarms`.
 - No network requests, no telemetry, no access to page content.
 
+- **5.6.1**: Title and icon in DominiumFraktur, a blackletter with one crack in every letter.
 - **5.5**: New look based on the Dominium design system (black and white, golden-ratio spacing and type, DominiumFraktur title, Inter text, automatic dark mode). Fonts bundled locally (SIL OFL).
 ## Version history
 
